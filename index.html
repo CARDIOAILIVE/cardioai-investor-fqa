@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CardioAI — Investor FAQ</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B40;
+    --blue: #1A3A6B;
+    --teal: #028090;
+    --mint: #02C39A;
+    --accent: #FF6B35;
+    --light: #F0F5F9;
+    --white: #ffffff;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2EBF3;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 80px 60px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(2,128,144,0.18) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: 80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(2,195,154,0.12) 0%, transparent 70%);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    color: var(--white);
+    line-height: 1.0;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--mint); font-style: italic; }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+  .hero-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .hero-contact a {
+    color: var(--mint);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+  .hero-contact a:hover { opacity: 1; }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 60px 0 28px;
+  }
+  .section-header:first-child { margin-top: 0; }
+  .section-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── FAQ CARD ── */
+  .faq-card {
+    background: var(--white);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .faq-card:hover {
+    box-shadow: 0 8px 32px rgba(13,27,64,0.10);
+    transform: translateY(-1px);
+  }
+  .faq-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    cursor: pointer;
+    user-select: none;
+    padding: 0;
+  }
+  .faq-qnum {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    padding: 22px 20px;
+    min-width: 68px;
+    text-align: center;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .faq-card:hover .faq-qnum { background: var(--teal); }
+  .faq-title {
+    padding: 22px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    flex: 1;
+    line-height: 1.4;
+  }
+  .faq-toggle {
+    padding: 22px 22px;
+    color: var(--muted);
+    font-size: 20px;
+    line-height: 1;
+    align-self: center;
+    flex-shrink: 0;
+    transition: transform 0.3s, color 0.2s;
+  }
+  .faq-card.open .faq-toggle {
+    transform: rotate(45deg);
+    color: var(--teal);
+  }
+  .faq-body {
+    display: none;
+    padding: 0 24px 28px 92px;
+    border-top: 1px solid var(--border);
+  }
+  .faq-card.open .faq-body { display: block; }
+  .faq-body p {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .faq-body ul {
+    margin: 12px 0 0 0;
+    padding-left: 20px;
+  }
+  .faq-body li {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 6px;
+  }
+  .faq-body li strong { color: var(--navy); }
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(2,128,144,0.06), rgba(2,195,154,0.06));
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── PRICING CARDS ── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .pricing-card {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .pricing-top {
+    padding: 20px;
+    color: white;
+  }
+  .pricing-name {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+  .pricing-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    line-height: 1;
+  }
+  .pricing-period {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+  .pricing-features {
+    background: var(--white);
+    padding: 16px 20px;
+    list-style: none;
+  }
+  .pricing-features li {
+    font-size: 13px;
+    color: var(--text);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pricing-features li:last-child { border-bottom: none; }
+  .pricing-features li::before {
+    content: '✓';
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  /* ── PHASES ── */
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .phase-card {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .phase-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--teal);
+  }
+  .phase-card:nth-child(2)::before { background: var(--blue); }
+  .phase-card:nth-child(3)::before { background: var(--accent); }
+  .phase-num {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .phase-card:nth-child(2) .phase-num { color: var(--blue); }
+  .phase-card:nth-child(3) .phase-num { color: var(--accent); }
+  .phase-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .phase-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── TRACTION STATS ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+  .stat-box {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── RISK GRID ── */
+  .risk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .risk-item {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 18px 20px;
+  }
+  .risk-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .risk-badge {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: rgba(255,107,53,0.12);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+  .risk-mitigation {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .risk-mitigation strong {
+    color: var(--teal);
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 36px 40px;
+    font-size: 13px;
+  }
+  .footer a { color: var(--mint); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .faq-card {
+    animation: fadeUp 0.4s ease both;
+  }
+  .faq-card:nth-child(1) { animation-delay: 0.05s; }
+  .faq-card:nth-child(2) { animation-delay: 0.1s; }
+  .faq-card:nth-child(3) { animation-delay: 0.15s; }
+  .faq-card:nth-child(4) { animation-delay: 0.2s; }
+  .faq-card:nth-child(5) { animation-delay: 0.25s; }
+
+  @media (max-width: 768px) {
+    .hero { padding: 50px 28px 50px; }
+    .container { padding: 40px 20px; }
+    .pricing-grid, .phases { grid-template-columns: 1fr; }
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+    .risk-grid { grid-template-columns: 1fr; }
+    .faq-body { padding-left: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Investor FAQ</div>
+  <h1>Cardio<span>AI</span></h1>
+  <div class="hero-sub">Multi-Agent System</div>
+  <p class="hero-desc">Answers to the most common questions from investors exploring the CardioAI opportunity — from product and market to traction, team, and funding.</p>
+  <div class="hero-contact">
+    <a href="mailto:invest@cardioailive.com">✉ invest@cardioailive.com</a>
+    <a href="https://cardioailive.com" target="_blank">🌐 cardioailive.com</a>
+    <a href="tel:+16149678728">📞 +1 614-967-8728</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ── CORE QUESTIONS ── -->
+  <div class="section-header">
+    <div class="section-dot"></div>
+    <div class="section-title">Core Questions</div>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="faq-card open">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q1</div>
+      <div class="faq-title">What problem is Cardio AI solving?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <p>Cardiologists and hospitals struggle with <strong>fragmented data</strong> scattered across ECGs, imaging studies, laboratory results, and electronic health records. No single platform currently unifies these critical data streams into actionable intelligence.</p>
+      <p>Cardio AI bridges this gap by integrating all major cardiac data sources into a single intelligence layer — delivering fast, accurate, and clinician-ready cardiovascular insights exactly when and where they're needed.</p>
+      <div class="highlight-box">Cardiovascular disease is the <strong>#1 global cause of death</strong>, yet diagnostic tools remain siloed, slow, and error-prone. Cardio AI transforms fragmented data into comprehensive, explainable guidance.</div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="faq-card">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q2</div>
+      <div class="faq-title">What is your product?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <p>Cardio AI is an <strong>AI-powered clinical decision platform</strong> that analyzes multimodal cardiac data — including ECG readings, echocardiography, lab values, and EHR data — to deliver:</p>
+      <ul>
+        <li>Diagnostic assessments synthesizing all available patient data</li>
+        <li>Risk stratification scores identifying high-risk patients early</li>
+        <li>Personalized treatment guidance aligned with clinical evidence</li>
+        <li>Seamless integration into existing clinician workflows</li>
+      </ul>
+      <p>The platform uses a <strong>multi-agent AI architecture</strong> where specialized agents collaborate to produce comprehensive, explainable recommendations — not just pattern matching on a single data source.</p>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="faq-card">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q3</div>
+      <div class="faq-title">How does Cardio AI differ from competitors?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <p>Most competitors offer <strong>point solutions</strong> — focusing exclusively on ECG analysis or imaging interpretation in isolation. Cardio AI takes a fundamentally different approach:</p>
+      <ul>
+        <li><strong>Multi-modal integration:</strong> We analyze ECG, echo, labs, and EHR data simultaneously</li>
+        <li><strong>Multi-agent architecture:</strong> Specialized AI agents collaborate for comprehensive insights</li>
+        <li><strong>Explainability:</strong> Clinicians receive clear reasoning, not just opaque predictions</li>
+        <li><strong>Workflow-native:</strong> Delivered directly within existing clinical workflows</li>
+        <li><strong>Comprehensive output:</strong> Diagnostic + risk stratification + treatment guidance in one platform</li>
+      </ul>
+      <div class="highlight-box">This integrated approach makes Cardio AI a <strong>complete clinical intelligence layer</strong> — not just another diagnostic tool.</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="faq-card">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q4</div>
+      <div class="faq-title">Who are your target customers?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <p>Cardio AI targets healthcare organizations with significant cardiac patient volume and established digital infrastructure:</p>
+      <ul>
+        <li><strong>Primary:</strong> Academic medical centers, large hospital systems, and cardiology departments</li>
+        <li><strong>Secondary:</strong> Community hospitals, women's health networks, and regional health systems</li>
+        <li><strong>Phase 3:</strong> National scale via payer partnerships and integrated delivery networks</li>
+      </ul>
+      <p>Our go-to-market prioritizes organizations that can serve as reference customers and generate the real-world evidence needed to support broader commercialization and regulatory pathways.</p>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="faq-card">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q5</div>
+      <div class="faq-title">What is your go-to-market strategy?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <div class="phases">
+        <div class="phase-card">
+          <div class="phase-num">Phase 1</div>
+          <div class="phase-title">Early Adopters</div>
+          <div class="phase-desc">Academic medical centers and forward-thinking community hospitals. Clinical pilots generating regulatory evidence. Goal: 3–5 anchor hospital partnerships.</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">Phase 2</div>
+          <div class="phase-title">Regional Expansion</div>
+          <div class="phase-desc">Regional health systems and women's health networks. Leveraging Phase 1 reference customers to accelerate sales cycles. Goal: 20–50 health system deployments.</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">Phase 3</div>
+          <div class="phase-title">National Scale</div>
+          <div class="phase-desc">National payers and large integrated delivery networks. Expansion into population health and value-based care. Goal: National presence with payer partnerships.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MARKET & FINANCIALS ── -->
+  <div class="section-header">
+    <div class="section-dot"></div>
+    <div class="section-title">Market &amp; Financials</div>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="faq-card">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q6</div>
+      <div class="faq-title">What is the market opportunity?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <p>The AI in cardiology market is growing rapidly toward the <strong>multi-billion dollar range by 2030+</strong>, driven by powerful tailwinds:</p>
+      <ul>
+        <li><strong>CVD Burden:</strong> Cardiovascular disease is the #1 global cause of death, creating sustained demand for better diagnostic and predictive tools</li>
+        <li><strong>AI Adoption:</strong> Healthcare AI investment is accelerating as health systems seek to improve outcomes and reduce costs</li>
+        <li><strong>Digital Infrastructure:</strong> EHR adoption and data availability have reached levels that make AI integration practical at scale</li>
+        <li><strong>Reimbursement Trends:</strong> CMS and private payers increasingly recognizing AI-assisted diagnostics in coverage policies</li>
+      </ul>
+      <div class="highlight-box">Cardio AI is positioned at the intersection of the <strong>highest-mortality disease category</strong> and the <strong>fastest-growing technology segment</strong> in healthcare.</div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="faq-card">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q7</div>
+      <div class="faq-title">What is your revenue model?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <p>We operate a <strong>per-member-per-month (PMPM) SaaS model</strong> with three tiers designed to match the needs and scale of different hospital customers:</p>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-top" style="background: var(--teal);">
+            <div class="pricing-name">Starter</div>
+            <div class="pricing-price">$40</div>
+            <div class="pricing-period">per member / per month</div>
+          </div>
+          <ul class="pricing-features">
+            <li>3 Risk Calculators</li>
+            <li>Basic Clinical Decision Support</li>
+            <li>Standard reporting</li>
+            <li>Email support</li>
+          </ul>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-top" style="background: var(--navy);">
+            <div class="pricing-name">Professional</div>
+            <div class="pricing-price">$80</div>
+            <div class="pricing-period">per member / per month</div>
+          </div>
+          <ul class="pricing-features">
+            <li>All 8 agents — full platform</li>
+            <li>Premium features &amp; analytics</li>
+            <li>Advanced reporting</li>
+            <li>EHR integration included</li>
+          </ul>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-top" style="background: var(--accent);">
+            <div class="pricing-name">Enterprise</div>
+            <div class="pricing-price">Custom</div>
+            <div class="pricing-period">contact for pricing</div>
+          </div>
+          <ul class="pricing-features">
+            <li>Complete suite + IoMT integration</li>
+            <li>SLA guarantees</li>
+            <li>Dedicated implementation team</li>
+            <li>Custom model fine-tuning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="faq-card">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q11</div>
+      <div class="faq-title">What are your funding plans and use of capital?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <p>Cardio AI is raising a <strong>$5M seed round</strong> to execute on the following critical milestones:</p>
+      <ul>
+        <li><strong>Clinical Pilots &amp; Beta Testing:</strong> Partner with 3–5 anchor hospitals to generate regulatory-quality performance data and real-world evidence</li>
+        <li><strong>FDA Clearance:</strong> Fund the regulatory submission process, external clinical advisory support, and pre-market studies required for 510(k) or De Novo clearance</li>
+        <li><strong>Expanded Model Capabilities:</strong> Develop real-time cardiac monitoring modules and next-generation risk stratification agents</li>
+        <li><strong>EHR Partnerships:</strong> Establish certified integrations with Epic, Cerner, and other major EHR platforms</li>
+        <li><strong>Commercialization:</strong> Build the enterprise sales infrastructure, customer success team, and marketing capabilities needed to scale post-clearance</li>
+      </ul>
+      <div class="highlight-box">Seed funding bridges the company from current <strong>MVP-Final stage</strong> to FDA clearance and first commercial revenue.</div>
+    </div>
+  </div>
+
+  <!-- ── TRACTION & VALIDATION ── -->
+  <div class="section-header">
+    <div class="section-dot"></div>
+    <div class="section-title">Traction &amp; Validation</div>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="faq-card">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q8</div>
+      <div class="faq-title">What traction have you achieved to date?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-val">MVP</div>
+          <div class="stat-label">Final Stage</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">8</div>
+          <div class="stat-label">AI Agents Built</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">50+</div>
+          <div class="stat-label">Clinician Interviews</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">✓</div>
+          <div class="stat-label">Pilot Ready</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Working Prototype:</strong> Production-grade ECG and echocardiography models developed and validated internally</li>
+        <li><strong>Secure Cloud Deployment:</strong> Infrastructure in place and tested; HIPAA-compliant architecture operational</li>
+        <li><strong>Clinical Pilot Readiness:</strong> Operational protocols and data governance structures ready for hospital partner activation</li>
+        <li><strong>Market Discovery:</strong> Dozens of clinician discovery interviews conducted across cardiology, internal medicine, and hospital administration</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="faq-card">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q9</div>
+      <div class="faq-title">What is your regulatory and clinical validation strategy?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <p>Cardio AI has developed a structured roadmap supporting both <strong>FDA clearance (US)</strong> and <strong>CE marking (EU)</strong>:</p>
+      <ul>
+        <li><strong>Regulatory Pathway:</strong> Pre-Submission meeting with FDA planned to align on 510(k) vs. De Novo pathway; real-world evidence from clinical pilots will form the basis of regulatory submissions</li>
+        <li><strong>Clinical Validation:</strong> Phase 1 hospital pilots will collect prospective performance data; external clinical advisory board engaged to review validation protocols</li>
+        <li><strong>Publication Strategy:</strong> Peer-reviewed evidence base supporting broader commercialization</li>
+      </ul>
+      <div class="highlight-box"><strong>Timeline:</strong> FDA clearance targeted within 18–24 months of pilot initiation, contingent on data quality and regulatory feedback.</div>
+    </div>
+  </div>
+
+  <!-- ── STRATEGY & TEAM ── -->
+  <div class="section-header">
+    <div class="section-dot"></div>
+    <div class="section-title">Strategy &amp; Team</div>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="faq-card">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q10</div>
+      <div class="faq-title">What gives Cardio AI a defensible competitive position?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <ul>
+        <li><strong>Proprietary Multi-Agent Architecture:</strong> Purpose-built for multimodal cardiac data integration — a complex, non-trivial technical achievement that takes years to develop and validate</li>
+        <li><strong>Deep Clinical Workflow Integration:</strong> Once embedded in hospital care pathways, switching costs are substantial due to staff training, workflow redesign, and regulatory re-evaluation</li>
+        <li><strong>Growing Real-World Datasets:</strong> Each clinical deployment generates proprietary training data that improves model performance — a compounding data moat that widens over time</li>
+        <li><strong>Long-Term Hospital Partnerships:</strong> Multi-year enterprise contracts with deep EHR integrations create durable revenue streams and reference relationships</li>
+        <li><strong>Regulatory Clearance:</strong> FDA/CE clearance, once obtained, serves as a significant barrier to entry for new competitors</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="faq-card">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q12</div>
+      <div class="faq-title">How is the team qualified to execute this vision?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <ul>
+        <li><strong>Clinical Leadership:</strong> Board-certified cardiologist leadership ensures the platform is designed for real clinical workflows. Clinical credibility is essential for hospital sales and regulatory interactions</li>
+        <li><strong>AI Research &amp; Engineering:</strong> Advanced expertise in multimodal learning, clinical NLP, and medical imaging analysis; production-grade systems development experience in regulated industries</li>
+        <li><strong>Enterprise Software:</strong> Proven track record building scalable, HIPAA-compliant cloud infrastructure with experience in HL7/FHIR and EHR integration</li>
+        <li><strong>Financial Strategy:</strong> Healthcare-focused financial expertise optimized for scaling AI platforms, including venture fundraising and enterprise healthcare procurement</li>
+        <li><strong>Advisory Network:</strong> Clinical, regulatory, and industry advisors providing domain expertise, hospital introductions, and regulatory guidance</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── RISKS ── -->
+  <div class="section-header">
+    <div class="section-dot"></div>
+    <div class="section-title">Key Risks</div>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="faq-card">
+    <div class="faq-header" onclick="toggle(this)">
+      <div class="faq-qnum">Q13</div>
+      <div class="faq-title">What are the key business risks and how are they mitigated?</div>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-body">
+      <div class="risk-grid">
+        <div class="risk-item">
+          <div class="risk-title">Regulatory Complexity <span class="risk-badge">High</span></div>
+          <div class="risk-mitigation">FDA/CE timelines can extend beyond projections.<br><strong>Mitigation:</strong> Early FDA engagement, structured pre-submissions, experienced regulatory advisors, pilot design aligned with regulatory requirements.</div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-title">Clinical Adoption <span class="risk-badge">Medium</span></div>
+          <div class="risk-mitigation">Hospital procurement and change management can be slow.<br><strong>Mitigation:</strong> Clinical champion development, workflow-aligned design, ROI-focused value proposition.</div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-title">Integration Costs <span class="risk-badge">Medium</span></div>
+          <div class="risk-mitigation">Deep EHR integration is technically complex and expensive.<br><strong>Mitigation:</strong> FHIR-based architecture, priority EHR partnerships in roadmap, experienced interoperability engineering team.</div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-title">Competitive Response <span class="risk-badge">Low</span></div>
+          <div class="risk-mitigation">Larger players may expand into the space.<br><strong>Mitigation:</strong> Clinical data moat, deep integration switching costs, and regulatory clearance as a competitive barrier.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© 2025 CardioAI — Multi-Agent System &nbsp;|&nbsp; <a href="mailto:invest@cardioailive.com">invest@cardioailive.com</a> &nbsp;|&nbsp; <a href="https://cardioailive.com" target="_blank">cardioailive.com</a> &nbsp;|&nbsp; +1 614-967-8728</p>
+  <p style="margin-top: 8px; font-size: 11px; opacity: 0.5;">This document is for informational purposes only and does not constitute an offer to sell or solicitation to buy securities.</p>
+</div>
+
+<script>
+  function toggle(header) {
+    const card = header.closest('.faq-card');
+    card.classList.toggle('open');
+  }
+  // Open first card by default
+  document.querySelector('.faq-card').classList.add('open');
+</script>
+</body>
+</html>
